@@ -1,0 +1,261 @@
+"""Builds the Norwegian and English pages from one template."""
+from pathlib import Path
+from html import escape
+
+ROOT = Path(__file__).resolve().parent.parent / "public"
+APP_URL = "https://ai-automation-platform-wondergroup.vercel.app"
+EMAIL = "killidigital@gmail.com"
+
+# Molde panorama: a jagged line of peaks drawn across the hero.
+RANGE = (
+    "M0 200 L0 150 L60 128 L95 140 L140 96 L170 118 L205 70 L232 104 L268 86 L300 120 "
+    "L340 64 L362 92 L392 48 L420 88 L455 74 L490 110 L528 58 L552 80 L585 40 L612 76 "
+    "L648 66 L680 104 L716 52 L742 84 L778 36 L806 78 L842 92 L880 62 L912 98 L950 70 "
+    "L986 112 L1020 82 L1060 120 L1100 92 L1140 130 L1185 104 L1230 138 L1280 118 L1330 146 "
+    "L1380 128 L1440 152 L1440 200 Z"
+)
+
+T = {
+    "no": {
+        "lang": "nb", "path": "", "other": "/en/", "other_label": "English",
+        "title": "Killi Digital – chat-assistent for nettsiden din, fra Molde",
+        "desc": "Killi Digital setter opp en chat-assistent på nettsiden din som svarer kundene fra din egen informasjon og sender resten videre til deg. Fastpris, fra Molde.",
+        "nav": ["Slik fungerer det", "Priser", "Prosjekter", "Kontakt"],
+        "h1": "Svar kundene dine, også når du har stengt.",
+        "lead": "Jeg setter opp en chat på nettsiden din som svarer ut fra din egen informasjon, og som sender videre det den ikke kan svare på, til deg.",
+        "cta": "Book en gratis prat", "cta2": "Se plattformen",
+        "mail_subject": "Gratis prat om chat på nettsiden",
+        "chat": {
+            "name": "Fjordkafeen", "sub": "Svarer vanligvis med en gang", "tag": "Eksempel",
+            "q1": "Har dere glutenfritt brød?",
+            "a1": "Ja. Vi baker glutenfritt brød fredag og lørdag, og du kan bestille det dagen før.",
+            "src": "Kilde: Meny og allergener",
+            "q2": "Kan jeg bestille bord til 8 på lørdag?",
+            "a2": "Det ordner en av oss. Legg igjen navn og nummer, så ringer vi deg i morgen.",
+            "handoff": "Sendt videre til Fjordkafeen",
+        },
+        "how_h": "Fra prat til ferdig chat på en uke",
+        "how_lead": "Du trenger ikke skrive noe selv eller kunne noe teknisk. Jeg gjør jobben, du godkjenner.",
+        "steps": [
+            ("Vi tar en prat", "20 minutter på telefon eller video. Du forteller hva kundene ofte spør om, og hva som skal sendes videre til deg."),
+            ("Jeg setter det opp", "Jeg legger inn informasjonen fra nettsiden din, prisene og åpningstidene, og tilpasser farger og tone."),
+            ("Chatten er på nettsiden", "Kundene får svar med en gang. Det chatten ikke kan svare på, får du som en henvendelse med navn og nummer."),
+        ],
+        "price_h": "Fast pris, ingen bindingstid",
+        "price_lead": "Du vet hva det koster før vi starter. Du kan si opp når du vil.",
+        "prices": [
+            ("Oppsett", "Jeg setter opp chatten, legger inn informasjonen din og installerer den på nettsiden.", "2 990 kr", "én gang"),
+            ("Drift", "Chatten er på, informasjonen holdes oppdatert, og du får henvendelsene samlet.", "490 kr", "per måned"),
+        ],
+        "side_h": "Trenger du en app eller nettside?",
+        "side_p": "Jeg utvikler apper og nettsider på oppdrag. Du får en fastpris etter en gratis prat, ikke en timeliste.",
+        "side_cta": "Fortell meg om prosjektet",
+        "side_subject": "Prosjekt: app eller nettside",
+        "self_h": "Vil du sette det opp selv?",
+        "self_p": "Plattformen kan også brukes uten meg. Opprett en konto og kom i gang på egen hånd.",
+        "self_cta": "Opprett konto",
+        "fine": "Prisene er oppgitt eksklusive mva.",
+        "proj_h": "Det jeg bygger",
+        "proj_lead": "Killi Digital lager egne produkter, og det er samme kode og erfaring kundeprosjektene bygger på.",
+        "projects": [
+            ("AI Automation Platform", "Plattformen chatten kjører på: kunnskapsbase, chat på nettsiden, henvendelser og fakturering.", "I drift", True, "Åpne"),
+            ("AI Mental Coach", "Mobilapp med dagbok og øvelser for mental trening.", "Under utvikling", False, None),
+            ("Workout with AI", "Treningsapp som setter opp økter tilpasset deg og målene dine.", "Under utvikling", False, None),
+        ],
+        "about_h": "Én person, fra idé til drift",
+        "about": [
+            "Killi Digital er et enkeltpersonforetak i Molde, drevet av Robert Killi.",
+            "Jeg bygger programvaren selv, fra første skisse til den er i drift. Når du tar kontakt, snakker du med den som faktisk gjør jobben, og du får svar raskt.",
+            "Jeg jobber med bedrifter i Romsdal og resten av landet, og tar gjerne møter på video.",
+        ],
+        "contact_h": "Ta kontakt",
+        "contact_p": "Skriv noen ord om bedriften din, så foreslår jeg et tidspunkt for en gratis prat.",
+        "contact_cta": "Send e-post",
+        "footer_left": "Killi Digital, Molde",
+        "footer_right": "Org.nr. kommer",
+    },
+    "en": {
+        "lang": "en", "path": "en/", "other": "/", "other_label": "Norsk",
+        "title": "Killi Digital – a chat assistant for your website, from Norway",
+        "desc": "Killi Digital sets up a chat assistant on your website that answers customers from your own information and passes everything else on to you. Fixed price.",
+        "nav": ["How it works", "Pricing", "Projects", "Contact"],
+        "h1": "Answer your customers, even after closing time.",
+        "lead": "I set up a chat on your website that answers from your own information, and passes on to you whatever it can't answer.",
+        "cta": "Book a free call", "cta2": "See the platform",
+        "mail_subject": "Free call about a website chat",
+        "chat": {
+            "name": "Fjord Café", "sub": "Usually replies instantly", "tag": "Example",
+            "q1": "Do you have gluten-free bread?",
+            "a1": "Yes. We bake gluten-free bread on Fridays and Saturdays, and you can order it the day before.",
+            "src": "Source: Menu and allergens",
+            "q2": "Can I book a table for 8 on Saturday?",
+            "a2": "One of us will sort that out. Leave your name and number and we'll call you tomorrow.",
+            "handoff": "Passed on to Fjord Café",
+        },
+        "how_h": "From first call to live chat in a week",
+        "how_lead": "You don't need to write anything or know anything technical. I do the work, you approve it.",
+        "steps": [
+            ("We talk", "20 minutes by phone or video. You tell me what customers often ask, and what should be passed on to you."),
+            ("I set it up", "I add the information from your website, your prices and opening hours, and match the colours and tone."),
+            ("The chat goes live", "Customers get answers straight away. Anything the chat can't answer reaches you as an enquiry with a name and number."),
+        ],
+        "price_h": "Fixed price, no lock-in",
+        "price_lead": "You know the cost before we start, and you can cancel whenever you like.",
+        "prices": [
+            ("Setup", "I set up the chat, add your information and install it on your website.", "NOK 2,990", "one-off"),
+            ("Running", "The chat stays on, your information is kept up to date, and enquiries arrive in one place.", "NOK 490", "per month"),
+        ],
+        "side_h": "Need an app or a website?",
+        "side_p": "I build apps and websites for clients. You get a fixed price after a free call, not a timesheet.",
+        "side_cta": "Tell me about your project",
+        "side_subject": "Project: app or website",
+        "self_h": "Prefer to set it up yourself?",
+        "self_p": "The platform also works without me. Create an account and get started on your own.",
+        "self_cta": "Create an account",
+        "fine": "Prices exclude VAT.",
+        "proj_h": "What I build",
+        "proj_lead": "Killi Digital makes its own products, and client work builds on the same code and experience.",
+        "projects": [
+            ("AI Automation Platform", "The platform the chat runs on: knowledge base, website chat, enquiries and billing.", "Live", True, "Open"),
+            ("AI Mental Coach", "Mobile app with a journal and exercises for mental training.", "In development", False, None),
+            ("Workout with AI", "Training app that builds sessions around you and your goals.", "In development", False, None),
+        ],
+        "about_h": "One person, from idea to running product",
+        "about": [
+            "Killi Digital is a sole proprietorship in Molde, Norway, run by Robert Killi.",
+            "I build the software myself, from the first sketch until it runs in production. When you get in touch, you talk to the person doing the work, and you get a quick answer.",
+            "I work with businesses in Norway and abroad, and I'm happy to meet by video.",
+        ],
+        "contact_h": "Get in touch",
+        "contact_p": "Write a few words about your business, and I'll suggest a time for a free call.",
+        "contact_cta": "Send an email",
+        "footer_left": "Killi Digital, Molde, Norway",
+        "footer_right": "Company number pending",
+    },
+}
+
+IDS = ["how", "pricing", "projects", "contact"]
+
+
+def mailto(subject: str) -> str:
+    from urllib.parse import quote
+    return f"mailto:{EMAIL}?subject={quote(subject)}"
+
+
+def page(t: dict) -> str:
+    e = escape
+    c = t["chat"]
+    prefix = "../" if t["path"] else ""
+    nav = "".join(f'<a href="#{i}">{e(label)}</a>' for i, label in zip(IDS, t["nav"]))
+    steps = "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["steps"])
+    prices = "".join(
+        f'<div class="price"><div><h3>{e(h)}</h3><p>{e(p)}</p></div>'
+        f'<div class="amount">{e(a)} <small>{e(u)}</small></div></div>'
+        for h, p, a, u in t["prices"]
+    )
+    projects = ""
+    for name, desc, status, live, link in t["projects"]:
+        action = f'<a href="{APP_URL}">{e(link)}</a>' if link else ""
+        projects += (
+            f'<li><h3>{e(name)}</h3><p>{e(desc)}</p>'
+            f'<span class="status{" live" if live else ""}">{e(status)}{" " if action else ""}{action}</span></li>'
+        )
+    about = "".join(f"<p>{e(p)}</p>" for p in t["about"])
+    return f"""<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(t['title'])}</title>
+<meta name="description" content="{e(t['desc'])}">
+<link rel="alternate" hreflang="nb" href="/">
+<link rel="alternate" hreflang="en" href="/en/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123a44'/%3E%3Cpath d='M5 24 L11 13 L15 19 L20 9 L27 24 Z' fill='%23dce8ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{prefix}styles.css">
+</head>
+<body>
+<a class="skip" href="#main">{'Hopp til innhold' if t['lang'] == 'nb' else 'Skip to content'}</a>
+<header class="site-header"><div class="wrap">
+  <a class="wordmark" href="{'/' if t['lang'] == 'nb' else '/en/'}">Killi<span>.</span>Digital</a>
+  <nav class="nav" aria-label="{'Hovedmeny' if t['lang'] == 'nb' else 'Main'}">{nav}<a class="lang" href="{t['other']}" hreflang="{'en' if t['lang'] == 'nb' else 'nb'}">{e(t['other_label'])}</a></nav>
+</div></header>
+<main id="main">
+<section class="hero">
+  <svg class="range" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="{RANGE}" fill="currentColor"/></svg>
+  <div class="wrap">
+    <div>
+      <h1>{e(t['h1'])}</h1>
+      <p class="lead">{e(t['lead'])}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{mailto(t['mail_subject'])}">{e(t['cta'])}</a>
+        <a class="btn btn-quiet" href="{APP_URL}">{e(t['cta2'])}</a>
+      </div>
+    </div>
+    <div class="chat" role="img" aria-label="{e(c['tag'])}: {e(c['q1'])} {e(c['a1'])} {e(c['q2'])} {e(c['a2'])}">
+      <div class="chat-head" aria-hidden="true"><span class="chat-dot">F</span><div><strong>{e(c['name'])}</strong><small>{e(c['sub'])}</small></div><span class="example-tag">{e(c['tag'])}</span></div>
+      <div aria-hidden="true">
+        <p class="msg visitor">{e(c['q1'])}</p>
+        <p class="msg bot">{e(c['a1'])}<span class="source">{e(c['src'])}</span></p>
+        <p class="msg visitor">{e(c['q2'])}</p>
+        <p class="msg bot handoff">{e(c['a2'])}<span class="source"><b>{e(c['handoff'])}</b></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="how"><div class="wrap">
+  <h2>{e(t['how_h'])}</h2>
+  <p class="section-lead">{e(t['how_lead'])}</p>
+  <ol class="steps">{steps}</ol>
+</div></section>
+<section id="pricing" class="pricing"><div class="wrap">
+  <h2>{e(t['price_h'])}</h2>
+  <p class="section-lead">{e(t['price_lead'])}</p>
+  <div class="price-list">
+    <div class="price-main">{prices}
+      <a class="btn btn-primary" href="{mailto(t['mail_subject'])}">{e(t['cta'])}</a>
+      <p class="fineprint">{e(t['fine'])}</p>
+    </div>
+    <div class="price-side">
+      <h3>{e(t['side_h'])}</h3><p>{e(t['side_p'])}</p>
+      <a class="btn btn-quiet" href="{mailto(t['side_subject'])}">{e(t['side_cta'])}</a>
+      <h3>{e(t['self_h'])}</h3><p>{e(t['self_p'])}</p>
+      <a class="btn btn-quiet" href="{APP_URL}/signup">{e(t['self_cta'])}</a>
+    </div>
+  </div>
+</div></section>
+<section id="projects"><div class="wrap">
+  <h2>{e(t['proj_h'])}</h2>
+  <p class="section-lead">{e(t['proj_lead'])}</p>
+  <ul class="projects">{projects}</ul>
+</div></section>
+<section id="contact" class="about"><div class="wrap">
+  <div><h2>{e(t['about_h'])}</h2>{about}</div>
+  <div class="contact-card">
+    <h3>{e(t['contact_h'])}</h3><p>{e(t['contact_p'])}</p>
+    <a class="email" href="mailto:{EMAIL}">{EMAIL}</a><br>
+    <a class="btn btn-primary" href="{mailto(t['mail_subject'])}">{e(t['contact_cta'])}</a>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><span>{e(t['footer_left'])}</span><span>{e(t['footer_right'])}</span></div></footer>
+<script>
+(function () {{
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js');
+  var msgs = document.querySelectorAll('.chat .msg');
+  msgs.forEach(function (m, i) {{ setTimeout(function () {{ m.classList.add('shown'); }}, 400 + i * 900); }});
+}})();
+</script>
+</body>
+</html>
+"""
+
+
+for key, t in T.items():
+    out = ROOT / t["path"] / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page(t), encoding="utf-8")
+    print("wrote", out.relative_to(ROOT.parent))
