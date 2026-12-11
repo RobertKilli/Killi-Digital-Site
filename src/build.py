@@ -3,7 +3,7 @@ from pathlib import Path
 from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent / "public"
-APP_URL = "https://ai-automation-platform-wondergroup.vercel.app"
+APP_URL = "https://ai-automation-platform-killi-digital.vercel.app"
 EMAIL = "killidigital@gmail.com"
 
 # Molde panorama: a jagged line of peaks drawn across the hero.
