@@ -18,8 +18,8 @@ RANGE = (
 T = {
     "no": {
         "lang": "nb", "path": "", "other": "/en/", "other_label": "English",
-        "title": "Killi Digital – chat-assistent for nettsiden din, fra Molde",
-        "desc": "Killi Digital setter opp en chat-assistent på nettsiden din som svarer kundene fra din egen informasjon og sender resten videre til deg. Fastpris, fra Molde.",
+        "title": "Killi Digital – chat-assistent for nettsiden din",
+        "desc": "Killi Digital setter opp en chat-assistent på nettsiden din som svarer kundene fra din egen informasjon og sender resten videre til deg. Fastpris, uansett hvor du holder til.",
         "nav": ["Slik fungerer det", "Priser", "Prosjekter", "Kontakt"],
         "h1": "Svar kundene dine, også når du har stengt.",
         "lead": "Jeg setter opp en chat på nettsiden din som svarer ut fra din egen informasjon, og som sender videre det den ikke kan svare på, til deg.",
@@ -37,7 +37,7 @@ T = {
         "how_h": "Fra prat til ferdig chat på en uke",
         "how_lead": "Du trenger ikke skrive noe selv eller kunne noe teknisk. Jeg gjør jobben, du godkjenner.",
         "steps": [
-            ("Vi tar en prat", "20 minutter på telefon eller video. Du forteller hva kundene ofte spør om, og hva som skal sendes videre til deg."),
+            ("Vi tar en prat", "20 minutter på telefon. Du forteller hva kundene ofte spør om, og hva som skal sendes videre til deg."),
             ("Jeg setter det opp", "Jeg legger inn informasjonen fra nettsiden din, prisene og åpningstidene, og tilpasser farger og tone."),
             ("Chatten er på nettsiden", "Kundene får svar med en gang. Det chatten ikke kan svare på, får du som en henvendelse med navn og nummer."),
         ],
@@ -64,20 +64,20 @@ T = {
         ],
         "about_h": "Én person, fra idé til drift",
         "about": [
-            "Killi Digital er et enkeltpersonforetak i Molde, drevet av Robert Killi.",
+            "Killi Digital er et enkeltpersonforetak drevet av Robert Killi, med base i Molde.",
             "Jeg bygger programvaren selv, fra første skisse til den er i drift. Når du tar kontakt, snakker du med den som faktisk gjør jobben, og du får svar raskt.",
-            "Jeg jobber med bedrifter i Romsdal og resten av landet, og tar gjerne møter på video.",
+            "Jeg jobber med bedrifter i Norge og i utlandet. Alt kan gjøres på telefon og e-post, så det spiller ingen rolle hvor du holder til.",
         ],
         "contact_h": "Ta kontakt",
         "contact_p": "Skriv noen ord om bedriften din, så foreslår jeg et tidspunkt for en gratis prat.",
         "contact_cta": "Send e-post",
         "footer_left": "Killi Digital, Molde",
-        "footer_right": "Org.nr. kommer",
+        "footer_right": "Org.nr. 939 037 896",
     },
     "en": {
         "lang": "en", "path": "en/", "other": "/", "other_label": "Norsk",
-        "title": "Killi Digital – a chat assistant for your website, from Norway",
-        "desc": "Killi Digital sets up a chat assistant on your website that answers customers from your own information and passes everything else on to you. Fixed price.",
+        "title": "Killi Digital – a chat assistant for your website",
+        "desc": "Killi Digital sets up a chat assistant on your website that answers customers from your own information and passes everything else on to you. Fixed price, wherever you are.",
         "nav": ["How it works", "Pricing", "Projects", "Contact"],
         "h1": "Answer your customers, even after closing time.",
         "lead": "I set up a chat on your website that answers from your own information, and passes on to you whatever it can't answer.",
@@ -95,7 +95,7 @@ T = {
         "how_h": "From first call to live chat in a week",
         "how_lead": "You don't need to write anything or know anything technical. I do the work, you approve it.",
         "steps": [
-            ("We talk", "20 minutes by phone or video. You tell me what customers often ask, and what should be passed on to you."),
+            ("We talk", "20 minutes by phone. You tell me what customers often ask, and what should be passed on to you."),
             ("I set it up", "I add the information from your website, your prices and opening hours, and match the colours and tone."),
             ("The chat goes live", "Customers get answers straight away. Anything the chat can't answer reaches you as an enquiry with a name and number."),
         ],
@@ -122,15 +122,15 @@ T = {
         ],
         "about_h": "One person, from idea to running product",
         "about": [
-            "Killi Digital is a sole proprietorship in Molde, Norway, run by Robert Killi.",
+            "Killi Digital is a sole proprietorship run by Robert Killi, based in Molde, Norway.",
             "I build the software myself, from the first sketch until it runs in production. When you get in touch, you talk to the person doing the work, and you get a quick answer.",
-            "I work with businesses in Norway and abroad, and I'm happy to meet by video.",
+            "I work with businesses in Norway and abroad. Everything can be done by phone and email, so it doesn't matter where you are.",
         ],
         "contact_h": "Get in touch",
         "contact_p": "Write a few words about your business, and I'll suggest a time for a free call.",
         "contact_cta": "Send an email",
         "footer_left": "Killi Digital, Molde, Norway",
-        "footer_right": "Company number pending",
+        "footer_right": "Org. no. 939 037 896",
     },
 }
 
