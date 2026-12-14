@@ -1,4 +1,6 @@
 """Builds the Norwegian and English pages from one template."""
+import json
+from datetime import date
 from pathlib import Path
 from html import escape
 
@@ -142,6 +144,21 @@ def mailto(subject: str) -> str:
     return f"mailto:{EMAIL}?subject={quote(subject)}"
 
 
+SITE = "https://killi-digital-site.vercel.app"
+
+LD = json.dumps({
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Killi Digital",
+    "url": SITE + "/",
+    "email": "killidigital@gmail.com",
+    "founder": {"@type": "Person", "name": "Robert Killi"},
+    "areaServed": "Worldwide",
+    "address": {"@type": "PostalAddress", "addressLocality": "Molde", "addressCountry": "NO"},
+    "knowsLanguage": ["nb", "en"],
+}, ensure_ascii=False)
+
+
 def page(t: dict) -> str:
     e = escape
     c = t["chat"]
@@ -168,8 +185,18 @@ def page(t: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
-<link rel="alternate" hreflang="nb" href="/">
-<link rel="alternate" hreflang="en" href="/en/">
+<link rel="canonical" href="{SITE}/{t['path']}">
+<link rel="alternate" hreflang="nb" href="{SITE}/">
+<link rel="alternate" hreflang="en" href="{SITE}/en/">
+<link rel="alternate" hreflang="x-default" href="{SITE}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Killi Digital">
+<meta property="og:title" content="{e(t['title'])}">
+<meta property="og:description" content="{e(t['desc'])}">
+<meta property="og:url" content="{SITE}/{t['path']}">
+<meta property="og:locale" content="{'nb_NO' if t['lang'] == 'nb' else 'en_GB'}">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{LD}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123a44'/%3E%3Cpath d='M5 24 L11 13 L15 19 L20 9 L27 24 Z' fill='%23dce8ea'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,3 +287,17 @@ for key, t in T.items():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page(t), encoding="utf-8")
     print("wrote", out.relative_to(ROOT.parent))
+
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+today = date.today().isoformat()
+urls = "".join(
+    f"  <url>\n    <loc>{SITE}/{t['path']}</loc>\n    <lastmod>{today}</lastmod>\n"
+    f"    <xhtml:link rel=\"alternate\" hreflang=\"nb\" href=\"{SITE}/\"/>\n"
+    f"    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{SITE}/en/\"/>\n  </url>\n"
+    for t in T.values()
+)
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n",
+    encoding="utf-8",
+)
+print("wrote robots.txt and sitemap.xml")

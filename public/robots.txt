@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://killi-digital-site.vercel.app/sitemap.xml
