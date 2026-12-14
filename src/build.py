@@ -112,7 +112,7 @@ T = {
         "self_h": "Prefer to set it up yourself?",
         "self_p": "The platform also works without me. Create an account and get started on your own.",
         "self_cta": "Create an account",
-        "fine": "Prices exclude VAT.",
+        "fine": "Prices exclude VAT. All prices are in Norwegian kroner (NOK); your bank converts the amount at its own rate.",
         "proj_h": "What I build",
         "proj_lead": "Killi Digital makes its own products, and client work builds on the same code and experience.",
         "projects": [
