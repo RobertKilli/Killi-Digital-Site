@@ -276,7 +276,7 @@ def page(t: dict) -> str:
   msgs.forEach(function (m, i) {{ setTimeout(function () {{ m.classList.add('shown'); }}, 400 + i * 900); }});
 }})();
 </script>
-<script async src="https://ai-automation-platform-killi-digital.vercel.app/widget.js" data-public-id="20fb1396-beed-4a0b-aa9c-c02f22cabaef" data-lang="{t['lang']}"></script>
+<script async src="https://ai-automation-platform-killi-digital.vercel.app/widget.js" data-public-id="20fb1396-beed-4a0b-aa9c-c02f22cabaef" data-lang="{t['lang']}" data-greeting="{'Hei! Hva kan jeg hjelpe deg med?' if t['lang'] == 'nb' else 'Hi! How can I help?'}"></script>
 </body>
 </html>
 """
