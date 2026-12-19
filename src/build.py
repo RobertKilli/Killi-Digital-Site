@@ -25,7 +25,7 @@ T = {
         "nav": ["Slik fungerer det", "Priser", "Prosjekter", "Kontakt"],
         "h1": "Svar kundene dine, også når du har stengt.",
         "lead": "Jeg setter opp en chat på nettsiden din som svarer ut fra din egen informasjon, og som sender videre det den ikke kan svare på, til deg.",
-        "cta": "Book en gratis prat", "cta2": "Se plattformen",
+        "cta": "Book en gratis prat", "cta2": "Se plattformen", "demo_cta": "Prøv live demo",
         "mail_subject": "Gratis prat om chat på nettsiden",
         "chat": {
             "name": "Fjordkafeen", "sub": "Svarer vanligvis med en gang", "tag": "Eksempel",
@@ -83,7 +83,7 @@ T = {
         "nav": ["How it works", "Pricing", "Projects", "Contact"],
         "h1": "Answer your customers, even after closing time.",
         "lead": "I set up a chat on your website that answers from your own information, and passes on to you whatever it can't answer.",
-        "cta": "Book a free call", "cta2": "See the platform",
+        "cta": "Book a free call", "cta2": "See the platform", "demo_cta": "Try the live demo (Norwegian)",
         "mail_subject": "Free call about a website chat",
         "chat": {
             "name": "Fjord Café", "sub": "Usually replies instantly", "tag": "Example",
@@ -217,7 +217,8 @@ def page(t: dict) -> str:
       <h1>{e(t['h1'])}</h1>
       <p class="lead">{e(t['lead'])}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="{mailto(t['mail_subject'])}">{e(t['cta'])}</a>
+        <a class="btn btn-primary" href="{APP_URL}/kundedemo">{e(t['demo_cta'])}</a>
+        <a class="btn btn-quiet" href="{mailto(t['mail_subject'])}">{e(t['cta'])}</a>
         <a class="btn btn-quiet" href="{APP_URL}">{e(t['cta2'])}</a>
       </div>
     </div>
