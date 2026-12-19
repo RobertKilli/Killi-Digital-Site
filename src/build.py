@@ -83,7 +83,7 @@ T = {
         "nav": ["How it works", "Pricing", "Projects", "Contact"],
         "h1": "Answer your customers, even after closing time.",
         "lead": "I set up a chat on your website that answers from your own information, and passes on to you whatever it can't answer.",
-        "cta": "Book a free call", "cta2": "See the platform", "demo_cta": "Try the live demo (Norwegian)",
+        "cta": "Book a free call", "cta2": "See the platform", "demo_cta": "Try the live demo",
         "mail_subject": "Free call about a website chat",
         "chat": {
             "name": "Fjord Café", "sub": "Usually replies instantly", "tag": "Example",
@@ -218,7 +218,7 @@ def page(t: dict) -> str:
       <h1>{e(t['h1'])}</h1>
       <p class="lead">{e(t['lead'])}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="{APP_URL}/kundedemo">{e(t['demo_cta'])}</a>
+        <a class="btn btn-primary" href="{APP_URL}/kundedemo{'?lang=en' if t['lang'] == 'en' else ''}">{e(t['demo_cta'])}</a>
         <a class="btn btn-quiet" href="{mailto(t['mail_subject'])}">{e(t['cta'])}</a>
         <a class="btn btn-quiet" href="{APP_URL}">{e(t['cta2'])}</a>
       </div>
