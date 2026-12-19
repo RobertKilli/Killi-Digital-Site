@@ -19,14 +19,21 @@ RANGE = (
 
 T = {
     "no": {
-        "lang": "nb", "path": "", "other": "/en/", "other_label": "English",
-        "title": "Killi Digital – chat-assistent for nettsiden din",
-        "desc": "Killi Digital setter opp en chat-assistent på nettsiden din som svarer kundene fra din egen informasjon og sender resten videre til deg. Fastpris, uansett hvor du holder til.",
-        "nav": ["Slik fungerer det", "Priser", "Prosjekter", "Kontakt"],
-        "h1": "Svar kundene dine, også når du har stengt.",
-        "lead": "Jeg setter opp en chat på nettsiden din som svarer ut fra din egen informasjon, og som sender videre det den ikke kan svare på, til deg.",
-        "cta": "Book en gratis prat", "cta2": "Se plattformen", "demo_cta": "Prøv live demo",
-        "mail_subject": "Gratis prat om chat på nettsiden",
+        "lang": "nb", "path": "no/", "other": "/en/", "other_label": "English",
+        "title": "Killi Digital – AI-automatisering og programvareutvikling",
+        "desc": "Killi Digital utvikler AI-automatisering, kundeassistenter, systemintegrasjoner, apper og nettsider for bedrifter i Norge og internasjonalt.",
+        "nav": ["Tjenester", "Priser", "Prosjekter", "Kontakt"],
+        "h1": "AI-automatisering og programvare for bedrifter.",
+        "lead": "Killi Digital utvikler digitale løsninger som forenkler arbeidsoppgaver og kundeservice. Fra AI-assistenter og systemintegrasjoner til skreddersydde apper og nettsider.",
+        "cta": "Book en gratis prat", "cta2": "Se plattformen", "demo_cta": "Prøv AI-demo",
+        "mail_subject": "Gratis prat om digitale løsninger",
+        "services_h": "Digitale løsninger for din bedrift",
+        "services_lead": "Velg en ferdig løsning eller ta kontakt om et tilpasset prosjekt.",
+        "services": [
+            ("AI-automatisering", "Automatiser kundehenvendelser med en AI-assistent som svarer fra bedriftens godkjente kunnskap og sender videre det den ikke kan løse."),
+            ("Systemintegrasjoner", "Få hjelp til å koble sammen systemer og automatisere arbeidsflyter. Integrasjoner planlegges og utvikles etter behov."),
+            ("App- og webutvikling", "Skreddersydde apper, nettsider og digitale verktøy utviklet for bedriftens behov."),
+        ],
         "chat": {
             "name": "Fjordkafeen", "sub": "Svarer vanligvis med en gang", "tag": "Eksempel",
             "q1": "Har dere glutenfritt brød?",
@@ -36,23 +43,23 @@ T = {
             "a2": "Det ordner en av oss. Legg igjen navn og nummer, så ringer vi deg i morgen.",
             "handoff": "Sendt videre til Fjordkafeen",
         },
-        "how_h": "Fra prat til ferdig chat på en uke",
+        "how_h": "AI-assistent: fra prat til ferdig chat",
         "how_lead": "Du trenger ikke skrive noe selv eller kunne noe teknisk. Jeg gjør jobben, du godkjenner.",
         "steps": [
             ("Vi tar en prat", "20 minutter på telefon. Du forteller hva kundene ofte spør om, og hva som skal sendes videre til deg."),
             ("Jeg setter det opp", "Jeg legger inn informasjonen fra nettsiden din, prisene og åpningstidene, og tilpasser farger og tone."),
             ("Chatten er på nettsiden", "Kundene får svar med en gang. Det chatten ikke kan svare på, får du som en henvendelse med navn og nummer."),
         ],
-        "price_h": "Fast pris, ingen bindingstid",
-        "price_lead": "Du vet hva det koster før vi starter. Du kan si opp når du vil.",
+        "price_h": "AI-assistent: fast pris, ingen bindingstid",
+        "price_lead": "Prisene under gjelder AI-assistenten. Andre løsninger og integrasjoner prises etter avtale.",
         "prices": [
             ("Oppsett", "Jeg setter opp chatten, legger inn informasjonen din og installerer den på nettsiden.", "2 990 kr", "én gang"),
             ("Drift", "Chatten er på, informasjonen holdes oppdatert, og du får henvendelsene samlet.", "490 kr", "per måned"),
         ],
-        "side_h": "Trenger du en app eller nettside?",
-        "side_p": "Jeg utvikler apper og nettsider på oppdrag. Du får en fastpris etter en gratis prat, ikke en timeliste.",
+        "side_h": "Trenger du en app, nettside eller integrasjon?",
+        "side_p": "Jeg utvikler programvare og integrasjoner på oppdrag. Du får et tilpasset tilbud etter en gratis prat.",
         "side_cta": "Fortell meg om prosjektet",
-        "side_subject": "Prosjekt: app eller nettside",
+        "side_subject": "Prosjekt: digital løsning eller integrasjon",
         "self_h": "Vil du sette det opp selv?",
         "self_p": "Plattformen kan også brukes uten meg. Opprett en konto og kom i gang på egen hånd.",
         "self_cta": "Opprett konto",
@@ -77,14 +84,21 @@ T = {
         "footer_right": "Org.nr. 939 037 896",
     },
     "en": {
-        "lang": "en", "path": "en/", "other": "/", "other_label": "Norsk",
-        "title": "Killi Digital – a chat assistant for your website",
-        "desc": "Killi Digital sets up a chat assistant on your website that answers customers from your own information and passes everything else on to you. Fixed price, wherever you are.",
-        "nav": ["How it works", "Pricing", "Projects", "Contact"],
-        "h1": "Answer your customers, even after closing time.",
-        "lead": "I set up a chat on your website that answers from your own information, and passes on to you whatever it can't answer.",
-        "cta": "Book a free call", "cta2": "See the platform", "demo_cta": "Try the live demo (Norwegian)",
-        "mail_subject": "Free call about a website chat",
+        "lang": "en", "path": "en/", "other": "/no/", "other_label": "Norsk",
+        "title": "Killi Digital – AI Automation & Software Development",
+        "desc": "Killi Digital develops AI automation, customer service assistants, system integrations, apps and websites for businesses in Norway and worldwide.",
+        "nav": ["Services", "Pricing", "Projects", "Contact"],
+        "h1": "AI automation and software for businesses.",
+        "lead": "Killi Digital builds digital solutions that simplify everyday work and customer service, from AI assistants and system integrations to custom apps and websites.",
+        "cta": "Book a free call", "cta2": "See the platform", "demo_cta": "Try the AI demo",
+        "mail_subject": "Free call about digital solutions",
+        "services_h": "Digital solutions for your business",
+        "services_lead": "Choose a ready-to-use solution or get in touch about a custom project.",
+        "services": [
+            ("AI automation", "Automate customer enquiries with an AI assistant that answers from your approved business knowledge and hands over what it cannot resolve."),
+            ("System integrations", "Connect your systems and automate workflows. Integrations are planned and developed to suit your needs."),
+            ("App and web development", "Custom apps, websites and digital tools built around the needs of your business."),
+        ],
         "chat": {
             "name": "Fjord Café", "sub": "Usually replies instantly", "tag": "Example",
             "q1": "Do you have gluten-free bread?",
@@ -94,23 +108,23 @@ T = {
             "a2": "One of us will sort that out. Leave your name and number and we'll call you tomorrow.",
             "handoff": "Passed on to Fjord Café",
         },
-        "how_h": "From first call to live chat in a week",
+        "how_h": "AI assistant: from first call to live chat",
         "how_lead": "You don't need to write anything or know anything technical. I do the work, you approve it.",
         "steps": [
             ("We talk", "20 minutes by phone. You tell me what customers often ask, and what should be passed on to you."),
             ("I set it up", "I add the information from your website, your prices and opening hours, and match the colours and tone."),
             ("The chat goes live", "Customers get answers straight away. Anything the chat can't answer reaches you as an enquiry with a name and number."),
         ],
-        "price_h": "Fixed price, no lock-in",
-        "price_lead": "You know the cost before we start, and you can cancel whenever you like.",
+        "price_h": "AI assistant: fixed price, no lock-in",
+        "price_lead": "The prices below apply to the AI assistant. Other software and integrations are quoted separately.",
         "prices": [
             ("Setup", "I set up the chat, add your information and install it on your website.", "NOK 2,990", "one-off"),
             ("Running", "The chat stays on, your information is kept up to date, and enquiries arrive in one place.", "NOK 490", "per month"),
         ],
-        "side_h": "Need an app or a website?",
-        "side_p": "I build apps and websites for clients. You get a fixed price after a free call, not a timesheet.",
+        "side_h": "Need an app, website or integration?",
+        "side_p": "I build software and integrations for clients. You'll receive a tailored quote after a free call.",
         "side_cta": "Tell me about your project",
-        "side_subject": "Project: app or website",
+        "side_subject": "Project: digital solution or integration",
         "self_h": "Prefer to set it up yourself?",
         "self_p": "The platform also works without me. Create an account and get started on your own.",
         "self_cta": "Create an account",
@@ -136,7 +150,7 @@ T = {
     },
 }
 
-IDS = ["how", "pricing", "projects", "contact"]
+IDS = ["services", "pricing", "projects", "contact"]
 
 
 def mailto(subject: str) -> str:
@@ -146,9 +160,10 @@ def mailto(subject: str) -> str:
 
 SITE = "https://killi-digital-site.vercel.app"
 
-LD = json.dumps({
+BUSINESS = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": SITE + "/#organization",
     "name": "Killi Digital",
     "url": SITE + "/",
     "logo": SITE + "/brand/killi-digital-mark.svg",
@@ -157,15 +172,32 @@ LD = json.dumps({
     "areaServed": "Worldwide",
     "address": {"@type": "PostalAddress", "addressLocality": "Molde", "addressCountry": "NO"},
     "knowsLanguage": ["nb", "en"],
-}, ensure_ascii=False)
+}
+
+
+def structured_data(t: dict) -> str:
+    return json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": SITE + "/#website",
+                "name": "Killi Digital",
+                "url": SITE + "/",
+                "inLanguage": ["nb", "en"],
+                "publisher": {"@id": BUSINESS["@id"]},
+            },
+            {**{k: v for k, v in BUSINESS.items() if k != "@context"}, "description": t["desc"]},
+        ],
+    }, ensure_ascii=False)
 
 
 def page(t: dict) -> str:
     e = escape
     c = t["chat"]
-    prefix = "../" if t["path"] else ""
     nav = "".join(f'<a href="#{i}">{e(label)}</a>' for i, label in zip(IDS, t["nav"]))
     steps = "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["steps"])
+    services = "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["services"])
     prices = "".join(
         f'<div class="price"><div><h3>{e(h)}</h3><p>{e(p)}</p></div>'
         f'<div class="amount">{e(a)} <small>{e(u)}</small></div></div>'
@@ -187,7 +219,7 @@ def page(t: dict) -> str:
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
 <link rel="canonical" href="{SITE}/{t['path']}">
-<link rel="alternate" hreflang="nb" href="{SITE}/">
+<link rel="alternate" hreflang="nb" href="{SITE}/no/">
 <link rel="alternate" hreflang="en" href="{SITE}/en/">
 <link rel="alternate" hreflang="x-default" href="{SITE}/">
 <meta property="og:type" content="website">
@@ -196,18 +228,21 @@ def page(t: dict) -> str:
 <meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:url" content="{SITE}/{t['path']}">
 <meta property="og:locale" content="{'nb_NO' if t['lang'] == 'nb' else 'en_GB'}">
+<meta property="og:locale:alternate" content="{'en_GB' if t['lang'] == 'nb' else 'nb_NO'}">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{LD}</script>
+<meta name="twitter:title" content="{e(t['title'])}">
+<meta name="twitter:description" content="{e(t['desc'])}">
+<script type="application/ld+json">{structured_data(t)}</script>
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}styles.css">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">{'Hopp til innhold' if t['lang'] == 'nb' else 'Skip to content'}</a>
 <header class="site-header"><div class="wrap">
-  <a class="wordmark" href="{'/' if t['lang'] == 'nb' else '/en/'}"><img src="/brand/killi-digital-mark.svg" alt="" width="43" height="32"><span>KILLI DIGITAL</span></a>
+  <a class="wordmark" href="/{t['path']}"><img src="/brand/killi-digital-mark.svg" alt="" width="43" height="32"><span>KILLI DIGITAL</span></a>
   <nav class="nav" aria-label="{'Hovedmeny' if t['lang'] == 'nb' else 'Main'}">{nav}<a class="lang" href="{t['other']}" hreflang="{'en' if t['lang'] == 'nb' else 'nb'}">{e(t['other_label'])}</a></nav>
 </div></header>
 <main id="main">
@@ -218,8 +253,8 @@ def page(t: dict) -> str:
       <h1>{e(t['h1'])}</h1>
       <p class="lead">{e(t['lead'])}</p>
       <div class="actions">
-        <a class="btn btn-primary" href="{APP_URL}/kundedemo">{e(t['demo_cta'])}</a>
-        <a class="btn btn-quiet" href="{mailto(t['mail_subject'])}">{e(t['cta'])}</a>
+        <a class="btn btn-primary" href="{mailto(t['mail_subject'])}">{e(t['cta'])}</a>
+        <a class="btn btn-quiet" href="{APP_URL}/kundedemo{'?lang=en' if t['lang'] == 'en' else ''}">{e(t['demo_cta'])}</a>
         <a class="btn btn-quiet" href="{APP_URL}">{e(t['cta2'])}</a>
       </div>
     </div>
@@ -234,6 +269,11 @@ def page(t: dict) -> str:
     </div>
   </div>
 </section>
+<section id="services"><div class="wrap">
+  <h2>{e(t['services_h'])}</h2>
+  <p class="section-lead">{e(t['services_lead'])}</p>
+  <ul class="projects">{services}</ul>
+</div></section>
 <section id="how"><div class="wrap">
   <h2>{e(t['how_h'])}</h2>
   <p class="section-lead">{e(t['how_lead'])}</p>
@@ -272,6 +312,14 @@ def page(t: dict) -> str:
 <footer class="site-footer"><div class="wrap"><span class="footer-brand"><img src="/brand/killi-digital-mark.svg" alt="" width="26" height="20">{e(t['footer_left'])}</span><span>{e(t['footer_right'])}</span></div></footer>
 <script>
 (function () {{
+  var languageLink = document.querySelector('.nav .lang');
+  if (!languageLink) return;
+  languageLink.addEventListener('click', function () {{
+    // Remember deliberate language choices only; never persist the visitor's IP or country.
+    document.cookie = 'kd_language={'en' if t['lang'] == 'nb' else 'nb'}; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
+  }});
+}})();
+(function () {{
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('js');
   var msgs = document.querySelectorAll('.chat .msg');
@@ -290,12 +338,16 @@ for key, t in T.items():
     out.write_text(page(t), encoding="utf-8")
     print("wrote", out.relative_to(ROOT.parent))
 
+# Portable fallback for static hosting; the Vercel root uses temporary geo redirects.
+(ROOT / "index.html").write_text(page(T["no"]), encoding="utf-8")
+
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 today = date.today().isoformat()
 urls = "".join(
     f"  <url>\n    <loc>{SITE}/{t['path']}</loc>\n    <lastmod>{today}</lastmod>\n"
-    f"    <xhtml:link rel=\"alternate\" hreflang=\"nb\" href=\"{SITE}/\"/>\n"
-    f"    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{SITE}/en/\"/>\n  </url>\n"
+    f"    <xhtml:link rel=\"alternate\" hreflang=\"nb\" href=\"{SITE}/no/\"/>\n"
+    f"    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{SITE}/en/\"/>\n"
+    f"    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"{SITE}/\"/>\n  </url>\n"
     for t in T.values()
 )
 (ROOT / "sitemap.xml").write_text(
