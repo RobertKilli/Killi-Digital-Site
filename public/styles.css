@@ -1,12 +1,12 @@
 :root {
-  --fjord: #123a44;
-  --fjord-soft: #2b5561;
-  --glacier: #dce8ea;
-  --snow: #f8fafa;
-  --rose: #b4384f;
-  --rose-dark: #962c40;
-  --slate: #4a5a5e;
-  --line: #c9d7da;
+  --fjord: #0b1120;
+  --fjord-soft: #334155;
+  --glacier: #e2e8f0;
+  --snow: #f8fafc;
+  --rose: #2563eb;
+  --rose-dark: #1d4ed8;
+  --slate: #475569;
+  --line: #cbd5e1;
   --display: "Bricolage Grotesque", system-ui, sans-serif;
   --body: "Figtree", system-ui, sans-serif;
   --wrap: 1120px;
@@ -31,8 +31,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--rose); outline-
 /* Header */
 .site-header { padding: 1.25rem 0; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.wordmark { font: 700 1.35rem/1 var(--display); text-decoration: none; letter-spacing: -.01em; }
-.wordmark span { color: var(--rose); }
+.wordmark { display: inline-flex; align-items: center; gap: .65rem; flex-shrink: 0; font: 700 1.18rem/1 var(--display); text-decoration: none; letter-spacing: -.025em; white-space: nowrap; color: var(--fjord); }
+.wordmark img { width: 43px; height: auto; }
+@media (max-width: 420px) { .wordmark { gap: .45rem; font-size: 1rem; } .wordmark img { width: 34px; } }
 .nav { display: flex; align-items: center; gap: 1.5rem; font-size: .95rem; }
 .nav a { text-decoration: none; color: var(--slate); }
 .nav a:hover { color: var(--fjord); }
@@ -58,7 +59,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--rose); outline-
 .btn-primary { background: var(--rose); color: #fff; }
 .btn-primary:hover { background: var(--rose-dark); }
 .btn-quiet { border-color: var(--fjord); color: var(--fjord); }
-.btn-quiet:hover { background: rgba(18, 58, 68, .06); }
+.btn-quiet:hover { background: rgba(11, 17, 32, .06); }
 
 .range { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; color: var(--fjord); opacity: .16; pointer-events: none; }
 
@@ -100,7 +101,7 @@ h2 { font: 700 clamp(2rem, 4vw, 2.9rem)/1.05 var(--display); letter-spacing: -.0
 .pricing h2 { color: var(--snow); }
 .pricing .section-lead { color: var(--glacier); }
 .price-list { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 4rem; }
-.price-main { border-right: 1px solid rgba(220, 232, 234, .25); padding-right: 4rem; }
+.price-main { border-right: 1px solid rgba(226, 232, 240, .25); padding-right: 4rem; }
 .price { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; border-bottom: 1px solid rgba(220, 232, 234, .25); }
 .price:last-of-type { border-bottom: 0; }
 .price h3 { font: 600 1.3rem/1.2 var(--display); margin: 0 0 .25rem; }
@@ -133,7 +134,9 @@ h2 { font: 700 clamp(2rem, 4vw, 2.9rem)/1.05 var(--display); letter-spacing: -.0
 .contact-card .email { font: 600 1.15rem var(--display); display: inline-block; margin: .3rem 0 1.4rem; }
 
 .site-footer { padding: 2rem 0 2.5rem; font-size: .9rem; color: var(--slate); }
-.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.footer-brand { display: inline-flex; align-items: center; gap: .6rem; }
+.footer-brand img { flex: none; }
 
 @media (max-width: 900px) {
   .hero .wrap, .about .wrap, .price-list { grid-template-columns: 1fr; }

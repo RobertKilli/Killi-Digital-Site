@@ -151,6 +151,7 @@ LD = json.dumps({
     "@type": "ProfessionalService",
     "name": "Killi Digital",
     "url": SITE + "/",
+    "logo": SITE + "/brand/killi-digital-mark.svg",
     "email": "killidigital@gmail.com",
     "founder": {"@type": "Person", "name": "Robert Killi"},
     "areaServed": "Worldwide",
@@ -197,7 +198,7 @@ def page(t: dict) -> str:
 <meta property="og:locale" content="{'nb_NO' if t['lang'] == 'nb' else 'en_GB'}">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{LD}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123a44'/%3E%3Cpath d='M5 24 L11 13 L15 19 L20 9 L27 24 Z' fill='%23dce8ea'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -206,7 +207,7 @@ def page(t: dict) -> str:
 <body>
 <a class="skip" href="#main">{'Hopp til innhold' if t['lang'] == 'nb' else 'Skip to content'}</a>
 <header class="site-header"><div class="wrap">
-  <a class="wordmark" href="{'/' if t['lang'] == 'nb' else '/en/'}">Killi<span>.</span>Digital</a>
+  <a class="wordmark" href="{'/' if t['lang'] == 'nb' else '/en/'}"><img src="/brand/killi-digital-mark.svg" alt="" width="43" height="32"><span>KILLI DIGITAL</span></a>
   <nav class="nav" aria-label="{'Hovedmeny' if t['lang'] == 'nb' else 'Main'}">{nav}<a class="lang" href="{t['other']}" hreflang="{'en' if t['lang'] == 'nb' else 'nb'}">{e(t['other_label'])}</a></nav>
 </div></header>
 <main id="main">
@@ -267,7 +268,7 @@ def page(t: dict) -> str:
   </div>
 </div></section>
 </main>
-<footer class="site-footer"><div class="wrap"><span>{e(t['footer_left'])}</span><span>{e(t['footer_right'])}</span></div></footer>
+<footer class="site-footer"><div class="wrap"><span class="footer-brand"><img src="/brand/killi-digital-mark.svg" alt="" width="26" height="20">{e(t['footer_left'])}</span><span>{e(t['footer_right'])}</span></div></footer>
 <script>
 (function () {{
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
