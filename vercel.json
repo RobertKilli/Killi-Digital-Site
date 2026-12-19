@@ -1,4 +1,29 @@
 {
   "outputDirectory": "public",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{"type": "cookie", "key": "kd_language", "value": "nb"}],
+      "destination": "/no/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{"type": "cookie", "key": "kd_language", "value": "en"}],
+      "destination": "/en/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [{"type": "header", "key": "x-vercel-ip-country", "value": "NO"}],
+      "destination": "/no/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "/en/",
+      "permanent": false
+    }
+  ]
 }

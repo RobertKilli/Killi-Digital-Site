@@ -19,7 +19,7 @@ RANGE = (
 
 T = {
     "no": {
-        "lang": "nb", "path": "", "other": "/en/", "other_label": "English",
+        "lang": "nb", "path": "no/", "other": "/en/", "other_label": "English",
         "title": "Killi Digital – AI-automatisering og programvareutvikling",
         "desc": "Killi Digital utvikler AI-automatisering, kundeassistenter, systemintegrasjoner, apper og nettsider for bedrifter i Norge og internasjonalt.",
         "nav": ["Tjenester", "Priser", "Prosjekter", "Kontakt"],
@@ -84,7 +84,7 @@ T = {
         "footer_right": "Org.nr. 939 037 896",
     },
     "en": {
-        "lang": "en", "path": "en/", "other": "/", "other_label": "Norsk",
+        "lang": "en", "path": "en/", "other": "/no/", "other_label": "Norsk",
         "title": "Killi Digital – AI Automation & Software Development",
         "desc": "Killi Digital develops AI automation, customer service assistants, system integrations, apps and websites for businesses in Norway and worldwide.",
         "nav": ["Services", "Pricing", "Projects", "Contact"],
@@ -195,7 +195,6 @@ def structured_data(t: dict) -> str:
 def page(t: dict) -> str:
     e = escape
     c = t["chat"]
-    prefix = "../" if t["path"] else ""
     nav = "".join(f'<a href="#{i}">{e(label)}</a>' for i, label in zip(IDS, t["nav"]))
     steps = "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["steps"])
     services = "".join(f"<li><h3>{e(h)}</h3><p>{e(p)}</p></li>" for h, p in t["services"])
@@ -220,7 +219,7 @@ def page(t: dict) -> str:
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
 <link rel="canonical" href="{SITE}/{t['path']}">
-<link rel="alternate" hreflang="nb" href="{SITE}/">
+<link rel="alternate" hreflang="nb" href="{SITE}/no/">
 <link rel="alternate" hreflang="en" href="{SITE}/en/">
 <link rel="alternate" hreflang="x-default" href="{SITE}/">
 <meta property="og:type" content="website">
@@ -238,12 +237,12 @@ def page(t: dict) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{prefix}styles.css">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">{'Hopp til innhold' if t['lang'] == 'nb' else 'Skip to content'}</a>
 <header class="site-header"><div class="wrap">
-  <a class="wordmark" href="{'/' if t['lang'] == 'nb' else '/en/'}"><img src="/brand/killi-digital-mark.svg" alt="" width="43" height="32"><span>KILLI DIGITAL</span></a>
+  <a class="wordmark" href="/{t['path']}"><img src="/brand/killi-digital-mark.svg" alt="" width="43" height="32"><span>KILLI DIGITAL</span></a>
   <nav class="nav" aria-label="{'Hovedmeny' if t['lang'] == 'nb' else 'Main'}">{nav}<a class="lang" href="{t['other']}" hreflang="{'en' if t['lang'] == 'nb' else 'nb'}">{e(t['other_label'])}</a></nav>
 </div></header>
 <main id="main">
@@ -313,6 +312,14 @@ def page(t: dict) -> str:
 <footer class="site-footer"><div class="wrap"><span class="footer-brand"><img src="/brand/killi-digital-mark.svg" alt="" width="26" height="20">{e(t['footer_left'])}</span><span>{e(t['footer_right'])}</span></div></footer>
 <script>
 (function () {{
+  var languageLink = document.querySelector('.nav .lang');
+  if (!languageLink) return;
+  languageLink.addEventListener('click', function () {{
+    // Remember deliberate language choices only; never persist the visitor's IP or country.
+    document.cookie = 'kd_language={'en' if t['lang'] == 'nb' else 'nb'}; Max-Age=31536000; Path=/; SameSite=Lax; Secure';
+  }});
+}})();
+(function () {{
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('js');
   var msgs = document.querySelectorAll('.chat .msg');
@@ -331,12 +338,16 @@ for key, t in T.items():
     out.write_text(page(t), encoding="utf-8")
     print("wrote", out.relative_to(ROOT.parent))
 
+# Portable fallback for static hosting; the Vercel root uses temporary geo redirects.
+(ROOT / "index.html").write_text(page(T["no"]), encoding="utf-8")
+
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 today = date.today().isoformat()
 urls = "".join(
     f"  <url>\n    <loc>{SITE}/{t['path']}</loc>\n    <lastmod>{today}</lastmod>\n"
-    f"    <xhtml:link rel=\"alternate\" hreflang=\"nb\" href=\"{SITE}/\"/>\n"
-    f"    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{SITE}/en/\"/>\n  </url>\n"
+    f"    <xhtml:link rel=\"alternate\" hreflang=\"nb\" href=\"{SITE}/no/\"/>\n"
+    f"    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{SITE}/en/\"/>\n"
+    f"    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"{SITE}/\"/>\n  </url>\n"
     for t in T.values()
 )
 (ROOT / "sitemap.xml").write_text(
