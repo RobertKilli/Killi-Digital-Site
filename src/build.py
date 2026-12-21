@@ -68,7 +68,8 @@ T = {
         "proj_lead": "Killi Digital lager egne produkter, og det er samme kode og erfaring kundeprosjektene bygger på.",
         "projects": [
             ("AI Automation Platform", "Plattformen chatten kjører på: kunnskapsbase, chat på nettsiden, henvendelser og fakturering.", "I drift", True, "Åpne"),
-            ("AI Mental Coach", "Mobilapp med dagbok og øvelser for mental trening.", "Under utvikling", False, None),
+            ("Integrasjoner for Outlook og mer", "Vi bygger integrasjoner mot Outlook og andre verktøy, for eksempel timebooking og ryddig e-post.", "Etter avtale", False, None),
+            ("Thoughtwyn", "Mobilapp med dagbok og øvelser for mental trening.", "Under utvikling", False, None),
             ("Workout with AI", "Treningsapp som setter opp økter tilpasset deg og målene dine.", "Under utvikling", False, None),
         ],
         "about_h": "Én person, fra idé til drift",
@@ -133,7 +134,8 @@ T = {
         "proj_lead": "Killi Digital makes its own products, and client work builds on the same code and experience.",
         "projects": [
             ("AI Automation Platform", "The platform the chat runs on: knowledge base, website chat, enquiries and billing.", "Live", True, "Open"),
-            ("AI Mental Coach", "Mobile app with a journal and exercises for mental training.", "In development", False, None),
+            ("Integrations for Outlook and more", "We build integrations with Outlook and other tools, for example appointment booking and e-mail organisation.", "On request", False, None),
+            ("Thoughtwyn", "Mobile app with a journal and exercises for mental training.", "In development", False, None),
             ("Workout with AI", "Training app that builds sessions around you and your goals.", "In development", False, None),
         ],
         "about_h": "One person, from idea to running product",
